@@ -61,6 +61,15 @@ pub struct Character {
     pub name_romaji: Option<String>,
 }
 
+impl Character {
+    fn has_name(&self) -> bool {
+        [&self.name, &self.name_romaji]
+            .into_iter()
+            .flatten()
+            .any(|value| !value.trim().is_empty())
+    }
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Album {
@@ -133,12 +142,10 @@ impl Song {
                     artist.name_romaji.as_deref(),
                     prefer_romaji,
                 );
-                if artist.characters.is_empty() {
-                    return name.to_owned();
-                }
                 let characters = artist
                     .characters
                     .iter()
+                    .filter(|character| character.has_name())
                     .map(|character| {
                         localized(
                             character.name.as_deref(),
@@ -146,9 +153,11 @@ impl Song {
                             prefer_romaji,
                         )
                     })
-                    .collect::<Vec<_>>()
-                    .join(", ");
-                format!("{characters} (CV: {name})")
+                    .collect::<Vec<_>>();
+                if characters.is_empty() {
+                    return name.to_owned();
+                }
+                format!("{} (CV: {name})", characters.join(", "))
             })
             .collect();
         if names.is_empty() {
