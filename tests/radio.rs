@@ -50,6 +50,24 @@ fn gateway_handles_control_frames_without_creating_tracks() {
 }
 
 #[test]
+fn artist_names_skip_characters_the_gateway_sends_without_names() {
+    let GatewayMessage::Track(song) = parse_gateway_message(
+        r#"{"op":1,"t":"TRACK_UPDATE","d":{"song":{"id":11886,"title":"love your life","artists":[
+            {"id":3079,"name":"豊崎愛生","nameRomaji":"Aki Toyosaki","characters":[{"id":1016},{"id":695}]},
+            {"id":7,"name":"歌手","nameRomaji":"Singer","characters":[{"id":9,"name":"役","nameRomaji":"Character"},{"id":10}]}
+        ]}}}"#,
+    )
+    .unwrap() else {
+        panic!("expected track update");
+    };
+    assert_eq!(
+        song.artist_names(true),
+        "Aki Toyosaki, Character (CV: Singer)"
+    );
+    assert_eq!(song.artist_names(false), "豊崎愛生, 役 (CV: 歌手)");
+}
+
+#[test]
 fn native_and_romaji_names_fall_back_without_blank_labels() {
     assert_eq!(localized(Some("日本語"), None, true), "日本語");
     assert_eq!(localized(None, Some("Romaji"), false), "Romaji");
