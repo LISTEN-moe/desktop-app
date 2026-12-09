@@ -7,7 +7,7 @@ output_dir="${2:?usage: bundle_macos.sh <binary> <output-dir>}"
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 version="${APP_VERSION:-$(sed -n 's/^version = "\(.*\)"/\1/p' "$repo_root/Cargo.toml" | head -n 1)}"
 version="${version#v}"
-app="$output_dir/listen-moe.app"
+app="$output_dir/LISTEN.moe.app"
 iconset="$(mktemp -d)/AppIcon.iconset"
 
 rm -rf "$app"

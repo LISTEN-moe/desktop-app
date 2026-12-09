@@ -41,8 +41,8 @@ jobs:
         run: |
           mkdir -p target/package
           scripts/bundle_macos.sh target/release/listen-moe target/package
-          ditto -c -k --keepParent target/package/listen-moe.app target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.zip
-          rm -rf target/package/listen-moe.app
+          ditto -c -k --keepParent target/package/LISTEN.moe.app target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.zip
+          rm -rf target/package/LISTEN.moe.app
       - name: Package Windows executable
         if: runner.os == 'Windows'
         shell: pwsh
