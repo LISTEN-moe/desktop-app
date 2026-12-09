@@ -51,6 +51,7 @@ jobs:
           New-Item -ItemType Directory -Force target/package
           Copy-Item -Path target/release/listen-moe.exe -Destination target/package/LISTEN.moe.exe
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'release'
         with:
           name: listen-moe-${{ runner.os }}-${{ runner.arch }}
           path: target/package/*
