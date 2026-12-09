@@ -33,7 +33,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           mkdir -p target/package
-          tar -czf target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.tar.gz -C target/release listen-moe
+          tar -czf target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.tar.gz \
+            --transform='s/^listen-moe$/LISTEN.moe/' -C target/release listen-moe
       - name: Package macOS app bundle
         if: runner.os == 'macOS'
         env:
@@ -48,7 +49,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force target/package
-          Compress-Archive -Path target/release/listen-moe.exe -DestinationPath target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.zip
+          Copy-Item -Path target/release/listen-moe.exe -Destination target/package/LISTEN.moe.exe
       - uses: actions/upload-artifact@v4
         with:
           name: listen-moe-${{ runner.os }}-${{ runner.arch }}

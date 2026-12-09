@@ -9,7 +9,11 @@ https://github.com/user-attachments/assets/30162564-c47f-4d8a-aacf-9b5fb5b9a1ec
 Drag any empty space to move the window. Click the cogwheel button or rightclick the app to configure various options as described below.
 
 ## Installation
-Download and extract the latest release from [here](https://github.com/LISTEN-moe/desktop-app/releases), then run `listen-moe` (`listen-moe.exe` on Windows).
+Download the asset for your platform from the [latest release](https://github.com/LISTEN-moe/desktop-app/releases/latest).
+
+- **Windows** Run `LISTEN.moe.exe`.
+- **Linux** Extract the tarball and run `./LISTEN.moe`.
+- **macOS** Extract the ZIP and move `LISTEN.moe.app` to Applications.
 
 To build from source, install Rust 1.99 or newer and run:
 
