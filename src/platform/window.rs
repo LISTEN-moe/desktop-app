@@ -24,6 +24,18 @@ pub fn configure_frameless(_window: &Window) {
     }
 }
 
+pub fn remove_shadow(_window: &Window) {
+    #[cfg(target_os = "macos")]
+    {
+        let result = HasWindowHandle::window_handle(_window)
+            .map_err(anyhow::Error::from)
+            .and_then(|handle| implementation::remove_shadow(handle.as_raw()));
+        if let Err(error) = result {
+            eprintln!("Cannot remove the native window shadow: {error:#}");
+        }
+    }
+}
+
 pub fn resize_content(window: &mut Window, size: Size<Pixels>, _cx: &App) -> Result<()> {
     #[cfg(target_os = "windows")]
     {

@@ -135,6 +135,7 @@ pub fn open(
         },
         |window, cx| {
             platform_window::configure_frameless(window);
+            platform_window::remove_shadow(window);
             window.set_window_title("LISTEN.moe");
             window.set_rem_size(cx.theme().font_size);
             cx.new(|cx| Widget::new(model, window, cx))
