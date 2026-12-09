@@ -29,11 +29,20 @@ jobs:
       - run: cargo test --locked --no-default-features
       - run: cargo clippy --locked --all-targets --features ui-test -- -D warnings
       - run: cargo build --locked --release
-      - name: Package Linux and macOS executable
-        if: runner.os != 'Windows'
+      - name: Package Linux executable
+        if: runner.os == 'Linux'
         run: |
           mkdir -p target/package
           tar -czf target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.tar.gz -C target/release listen-moe
+      - name: Package macOS app bundle
+        if: runner.os == 'macOS'
+        env:
+          APP_VERSION: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p target/package
+          scripts/bundle_macos.sh target/release/listen-moe target/package
+          ditto -c -k --keepParent target/package/listen-moe.app target/package/listen-moe-${{ runner.os }}-${{ runner.arch }}.zip
+          rm -rf target/package/listen-moe.app
       - name: Package Windows executable
         if: runner.os == 'Windows'
         shell: pwsh
